@@ -1,0 +1,309 @@
+:root {
+    /* Paleta de colores oscuros y acentos morados reutilizados en toda la web. */
+    color-scheme: dark;
+    --texto: #f1f0fa;
+    --texto-suave: #aaa7bf;
+    --morado: #8b78ff;
+    --morado-oscuro: #725de8;
+    --borde: #38364b;
+    --tarjeta: #1c1b29;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 48px 20px;
+    color: var(--texto);
+    /* La capa oscura hace que el texto destaque sobre la imagen de fondo. */
+    background:
+        linear-gradient(rgba(8, 8, 18, .58), rgba(8, 8, 18, .72)),
+        url("fondo-trivial.jpg") center / cover fixed no-repeat,
+        #11111a;
+    font: 16px/1.55 'DM Sans', sans-serif;
+}
+
+h1,
+h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.2;
+}
+
+h1 {
+    width: min(100%, 620px);
+    margin: 0 auto;
+    padding: 42px 42px 10px;
+    border-radius: 24px 24px 0 0;
+    background: var(--tarjeta);
+    box-shadow: 0 24px 70px #0006;
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    letter-spacing: -.045em;
+}
+
+form {
+    width: min(100%, 620px);
+    margin: 0 auto;
+    padding: 10px 42px 42px;
+    border-radius: 0 0 24px 24px;
+    background: var(--tarjeta);
+    box-shadow: 0 24px 70px #0006;
+}
+
+/* Estilo compartido para los campos del formulario. */
+form p {
+    margin: 0 0 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 11px;
+    color: var(--texto);
+    background: #14131e;
+    font: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: 3px solid #8b78ff55;
+    border-color: var(--morado);
+}
+
+input[type="submit"],
+button {
+    min-height: 52px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    background: var(--morado);
+    font: 700 1rem 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover,
+button:hover {
+    background: var(--morado-oscuro);
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* Centra el contenido principal y da forma a las tarjetas del trivial. */
+main {
+    width: min(100%, 760px);
+    margin: 0 auto;
+}
+
+header,
+.pregunta,
+.aviso {
+    padding: 28px;
+    border-radius: 20px;
+    background: var(--tarjeta);
+    box-shadow: 0 18px 50px #0006;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+header h1 {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pregunta {
+    margin-bottom: 20px;
+}
+
+.pregunta h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+}
+
+.opcion {
+    /* Cada respuesta se comporta como una tarjeta seleccionable. */
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 13px 15px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.opcion:hover {
+    border-color: var(--morado);
+    background: #28253a;
+}
+
+.opcion input {
+    width: auto;
+    min-height: 0;
+    margin-top: 5px;
+    accent-color: var(--morado);
+}
+
+/* Estados de acierto (verde) y fallo (rojo) al responder una pregunta. */
+.opcion.correcta,
+.pregunta.respondida .opcion.correcta:hover {
+    border-color: #39b879;
+    background: #173327;
+}
+
+.opcion.incorrecta,
+.pregunta.respondida .opcion.incorrecta:hover {
+    border-color: #ec6870;
+    background: #3a2027;
+}
+
+.pregunta.respondida .opcion {
+    cursor: default;
+}
+
+.pregunta.respondida .opcion:hover {
+    border-color: var(--borde);
+    background: var(--tarjeta);
+}
+
+.resultado {
+    min-height: 1.5em;
+    margin: 12px 0 0;
+    font-weight: 700;
+}
+
+.resultado.bien {
+    color: #69d69b;
+}
+
+.resultado.mal {
+    color: #ff858b;
+}
+
+.aviso {
+    margin-bottom: 20px;
+}
+
+.marcador {
+    color: var(--texto-suave);
+    font-weight: 600;
+}
+
+.marcador span,
+.nota-final strong {
+    color: var(--texto);
+}
+
+.nota-final {
+    font-size: 1.15rem;
+}
+
+/* Oculta elementos con el atributo HTML hidden por encima de estilos display flex/block. */
+.pregunta[hidden],
+#fin[hidden],
+.progreso[hidden],
+#siguiente[hidden] {
+    display: none;
+}
+
+/* El formulario de configuración es algo más estrecho que el juego. */
+.configuracion {
+    width: min(100%, 620px);
+}
+
+.configuracion form {
+    border-radius: 20px;
+}
+
+.configuracion .titulo-configuracion {
+    margin: 0 0 20px;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.form-ayuda {
+    margin-bottom: 22px;
+    color: var(--texto-suave);
+}
+
+.form-error {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid #8e444b;
+    border-radius: 11px;
+    color: #ff9a9f;
+    background: #3a2027;
+}
+
+/* Colores individuales para cada letra del título TRIVIAL. */
+.letra-roja { color: #ff5f79; }
+.letra-naranja { color: #ffb84d; }
+.letra-amarilla { color: #ffe45e; }
+.letra-verde { color: #5de09a; }
+.letra-azul { color: #4dd7ff; }
+.letra-violeta { color: #748cff; }
+.letra-rosa { color: #d78bff; }
+
+/* Animación de zoom al abrir cualquiera de las páginas. */
+.animar-entrada {
+    animation: zoom-entrada .65s ease-out both;
+}
+
+@keyframes zoom-entrada {
+    from { opacity: 0; transform: scale(.94); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Animaciones al cambiar de pregunta: sale a la izquierda y entra por la derecha. */
+.pregunta.salir-izquierda {
+    animation: pregunta-sale-izquierda .32s ease-in forwards;
+}
+
+.pregunta.entrar-derecha {
+    animation: pregunta-entra-derecha .38s ease-out both;
+}
+
+@keyframes pregunta-sale-izquierda {
+    to { opacity: 0; transform: translateX(-48px); }
+}
+
+@keyframes pregunta-entra-derecha {
+    from { opacity: 0; transform: translateX(48px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 520px) {
+    /* Reduce los márgenes en pantallas pequeñas. */
+    body { padding: 20px 12px; }
+    h1 { padding: 28px 24px 10px; }
+    form { padding: 10px 24px 28px; }
+    header,
+    .pregunta,
+    .aviso { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* Respeta el ajuste del sistema que reduce las animaciones. */
+    .animar-entrada { animation: none; }
+    .pregunta.salir-izquierda,
+    .pregunta.entrar-derecha { animation-duration: .01ms; }
+}
